@@ -1,0 +1,39 @@
+---
+import '../dashboard.css';
+const methods = [['average7', 'Last 7 days'], ['average30', 'Last 30 days'], ['runRate', 'This month’s pace'], ['linear', 'Linear trend']];
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>AI Gateway Cost</title></head>
+<body><main>
+  <header><div><small>GATEWAY MONITOR · UTC</small><h1>AI Gateway Cost</h1><p>Track reported costs, compare month-end forecasts, and keep follow-ups in one place.</p></div><button id="refresh" type="button">Import recent logs</button></header>
+  <p id="status" role="status">Loading dashboard…</p>
+  <div id="coverage"></div>
+  <section class="spend-panel" aria-labelledby="spend-title">
+    <div class="chart-heading"><div><h2 id="spend-title">Reported spend</h2><p>USD · UTC · 30 dates per view. Rolling windows end on completed days.</p></div>
+      <label>View <select id="chart-period" disabled><option value="day">Daily</option><option value="week">Rolling 7 days</option><option value="month">Rolling 30 days</option></select></label></div>
+    <div id="spend-chart"></div>
+    <p id="chart-point">Loading spend…</p>
+    <div class="chart-legend"><span class="measured">Complete coverage</span><span class="partial">Partial coverage / in progress</span><span class="missing">Missing or unpriced</span><span class="zero">Reported $0</span></div>
+    <details><summary>View underlying data</summary><div id="trends"></div></details>
+  </section>
+  <section aria-label="Spend overview" id="totals" class="grid"></section>
+  <details id="import-debug" class="panel">
+    <summary>Live import diagnostics</summary>
+    <p>Updates while open. Shows import progress, not a live stream of Gateway requests.</p>
+    <p id="import-state" role="status">Checking import status…</p><ul id="import-days"></ul>
+  </details>
+  <section><h2>Month-end outlook</h2><p>Forecasts are estimates, not invoices. They use completed days; today’s actuals are still in progress.</p><div id="forecasts" class="grid"></div></section>
+  <section><h2>Budget and forecast settings</h2><form id="settings"><fieldset disabled><legend>Shared dashboard settings</legend>
+    <div class="fields"><label>Monthly target (USD)<input type="number" name="target" min="0" step="0.01" required /></label><label>Funds pool (USD)<input type="number" name="pool" min="0" step="0.01" required /></label><label>Pool balance date<input type="date" name="poolDate" /></label></div>
+    <p>Use 0 for no target. The pool is a manually recorded balance, not a live account balance.</p>
+    <div class="fields">{methods.map(([value, label]) => <label><input type="checkbox" name="method" value={value} /> {label}</label>)}</div>
+    <button>Save settings</button>
+  </fieldset></form></section>
+  <section><h2>Follow-up notes</h2><form id="annotation"><fieldset disabled><legend>Add a note</legend>
+    <div class="fields"><label>Subject<input name="subject" placeholder="Provider, model, or topic" required maxlength="120" /></label><label>Date (optional)<input type="date" name="date" /></label><label>Tags (comma-separated)<input name="tags" maxlength="263" /></label></div>
+    <label>Note<textarea name="note" required maxlength="2000" rows="3"></textarea></label>
+    <label><input type="checkbox" name="follow" /> Needs follow-up</label><button>Add note</button>
+  </fieldset></form><ul id="notes"></ul></section>
+</main><script>import '../dashboard-client';</script></body>
+</html>

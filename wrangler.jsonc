@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-gateway-cost-3",
+  "main": "src/worker.ts",
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "observability": { "logs": { "enabled": true, "invocation_logs": false } },
+  "vars": { "CF_ACCOUNT_ID": "3dd0d12a589558ce7745852a2c6e8a95", "CF_AI_GATEWAY_ID": "demo" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-gateway-cost-3",
+      "database_id": "f104fffc-4497-47af-83b0-028bdf1bd6fe",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  }
+}

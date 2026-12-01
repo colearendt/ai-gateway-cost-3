@@ -1,0 +1,6 @@
+# Account that owns the AI Gateway (Cloudflare dashboard, account home, Account ID).
+CF_ACCOUNT_ID=
+# Name of the AI Gateway to import logs from. It must have logging enabled.
+CF_AI_GATEWAY_ID=
+# Token with AI Gateway Read, scoped to the account above. Never commit the real value.
+CF_API_TOKEN=

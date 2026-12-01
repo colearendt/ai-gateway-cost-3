@@ -1,0 +1,38 @@
+{
+  "name": "ai-gateway-cost-3",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "D1 database for daily cost summaries, settings, and notes. Use a dedicated database; deployment applies migrations automatically."
+      },
+      "CF_ACCOUNT_ID": {
+        "description": "In the Cloudflare dashboard, select the account that owns the AI Gateway and copy its **Account ID** from Account Home. Do not enter a zone ID."
+      },
+      "CF_AI_GATEWAY_ID": {
+        "description": "ID of an existing AI Gateway with logging enabled."
+      },
+      "CF_API_TOKEN": {
+        "description": "Create a token with the **AI Gateway Read** permission, scoped to the one account that owns the gateway. [Create the token](https://dash.cloudflare.com/?to=/:account/api-tokens&name=ai-gateway-cost-read). Enter it as a secret, not a plaintext variable."
+      }
+    }
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "astro build",
+    "test": "vitest run",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261119.1",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^4.169.1"
+  }
+}
